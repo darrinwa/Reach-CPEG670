@@ -1,8 +1,8 @@
 FROM node:22-bookworm-slim
 WORKDIR /app
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends iputils-ping libcap2-bin && \
-    setcap cap_net_raw+ep /usr/bin/ping && \
+    apt-get install -y --no-install-recommends iputils-ping && \
+    chmod 755 /usr/bin/ping && \
     rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json* ./
 RUN npm install --omit=dev
