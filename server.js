@@ -105,7 +105,7 @@ app.post("/", (req, res) => {
   }
 
   execFile(
-    "ping",
+    "/usr/bin/ping",
     ["-c", "1", "-W", "2", host],
     { timeout: 4000 },
     (err, stdout, stderr) => {
